@@ -78,9 +78,7 @@ class Form extends Generic
     private function addItemsCell(Fieldset $fieldset, OrderInterface $order): void
     {
         $listItems = array_map(
-            function (string $itemInfo) {
-                return "<li>$itemInfo</li>";
-            },
+            fn(string $itemInfo) => "<li>$itemInfo</li>",
             array_reduce(
                 $order->getItems(),
                 function (array $itemsInfo, OrderItemInterface $orderItem) {
@@ -124,8 +122,8 @@ class Form extends Generic
         $input = $this->inputsProvider->getInput($order, $optionCode, $inputCode);
         if ($input) {
             $packagingOptions = array_combine(
-                array_map(function (OptionInterface $option) { return $option->getValue(); }, $input->getOptions()),
-                array_map(function (OptionInterface $option) { return $option->getLabel(); }, $input->getOptions())
+                array_map(fn(OptionInterface $option) => $option->getValue(), $input->getOptions()),
+                array_map(fn(OptionInterface $option) => $option->getLabel(), $input->getOptions())
             );
             $fieldset->addField(
                 "order-{$order->getEntityId()}-{$input->getCode()}",

@@ -72,7 +72,7 @@ class UpdateInputDefaultsProcessor implements ShippingOptionsProcessorInterface
         }
 
         foreach ($inputValues as $compoundCode => $inputValue) {
-            list($optionCode, $inputCode) = explode('.', $compoundCode);
+            [$optionCode, $inputCode] = explode('.', $compoundCode);
             $shippingOption = $shippingOptions[$optionCode] ?? false;
             if (!$shippingOption instanceof ShippingOptionInterface) {
                 // option not available, proceed.
@@ -91,9 +91,7 @@ class UpdateInputDefaultsProcessor implements ShippingOptionsProcessorInterface
                 $allowedValues = [$inputValue];
             } else {
                 $allowedValues = array_map(
-                    function (OptionInterface $inputOption) {
-                        return $inputOption->getValue();
-                    },
+                    fn(OptionInterface $inputOption) => $inputOption->getValue(),
                     $inputOptions
                 );
             }
